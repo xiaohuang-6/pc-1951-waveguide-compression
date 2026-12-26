@@ -1,0 +1,187 @@
+{
+  "symbolic_identities": {
+    "foster_excess_margin": "2*(eps_inf - 1) + 2*f*s/(s - w^2)^2 >= 0",
+    "chebyshev_M3_half_span": "(ae + az)*(n1 - n2)*(n2 - n3)/(2*n1*n2*n3)",
+    "chebyshev_M3_lower_bound": "(Leff*(R - 1)/(2*c0)) * max_k (n1 - nk)*(nk - nM)/(n1*nk*nM)",
+    "M2_zero_dgd_required_am_min": "2*(R - 1)*(1 + 1/(n1*n2))",
+    "M2_zero_dgd_common_tau0_min": "(Leff*(R - 1)/c0)*(1/n1 + 1/n2)",
+    "blaschke_pole_delay": "2*b_pos/(b_pos**2 + (a_s - w_s)**2)"
+  },
+  "M2_delay_matching_R2_a2lam": {
+    "n1": "[0.96824583655185 +/- 4.23e-15]",
+    "n2": "[0.86602540378444 +/- 1.36e-15]",
+    "am_min_required": "[4.3851391759998 +/- 2.44e-14]",
+    "common_excess_tau0_over_Leff_c0": "[2.1874960973679 +/- 3.98e-15]",
+    "dtau1_minus_dtau2_residual": "[+/- 3.36e-80]"
+  },
+  "cases": [
+    {
+      "label": "M3_R2_a2lam",
+      "a_over_lambda_c": "2/1",
+      "modes_TE_m0": [
+        1,
+        2,
+        3
+      ],
+      "R": 2,
+      "n_eff": [
+        "[0.96824583655185 +/- 4.23e-15]",
+        "[0.86602540378444 +/- 1.36e-15]",
+        "[0.66143782776615 +/- 2.36e-15]"
+      ],
+      "worst_middle_mode": 2,
+      "chebyshev_geom_factor": "[0.037706105080675 +/- 3.59e-16]",
+      "lower_bound_dtau_over_Leff_c0": "[0.018853052540338 +/- 3.21e-16]",
+      "lorentz_drude_opt_dtau_err": "[0.018853052540338 +/- 3.21e-16]",
+      "lorentz_w1_over_wc": "[1.0932532595823 +/- 2.76e-14]",
+      "lorentz_fL_over_wc2": "[0.19520268958726 +/- 3.50e-15]",
+      "naive_drude_mu_z_dtau_err": "[0.39293517091699 +/- 4.52e-15]",
+      "naive_over_optimal_ratio": "[20.841992036901 +/- 4.56e-13]",
+      "ref_dgd_span_over_Leff_c0": "[0.47906233304826 +/- 4.41e-15]",
+      "first_order_half_bw_0p05rad_Leff10lam": "[0.042209329961652 +/- 1.13e-16]",
+      "naive_half_bw_0p05rad_Leff10lam": "[0.0020252061265027 +/- 3.09e-17]",
+      "exact_Erel_plus_1e3_opt": "[0.0012710445855656 +/- 4.82e-17]",
+      "exact_Erel_minus_1e3_opt": "[0.0013924747530834 +/- 1.11e-17]",
+      "exact_Erel_plus_1e3_naive": "[0.024527355590733 +/- 4.22e-17]",
+      "exact_Erel_minus_1e3_naive": "[0.024852210875454 +/- 3.79e-16]",
+      "exact_Erel_plus_1e2_opt": "[0.030484204092178 +/- 8.60e-17]",
+      "exact_Erel_minus_1e2_opt": "[0.032412992396261 +/- 4.49e-16]"
+    },
+    {
+      "label": "M3_R5_a2lam",
+      "a_over_lambda_c": "2/1",
+      "modes_TE_m0": [
+        1,
+        2,
+        3
+      ],
+      "R": 5,
+      "n_eff": [
+        "[0.96824583655185 +/- 4.23e-15]",
+        "[0.86602540378444 +/- 1.36e-15]",
+        "[0.66143782776615 +/- 2.36e-15]"
+      ],
+      "worst_middle_mode": 2,
+      "chebyshev_geom_factor": "[0.037706105080675 +/- 3.59e-16]",
+      "lower_bound_dtau_over_Leff_c0": "[0.075412210161351 +/- 2.84e-16]",
+      "lorentz_drude_opt_dtau_err": "[0.075412210161351 +/- 2.84e-16]",
+      "lorentz_w1_over_wc": "[1.0383068312570 +/- 2.26e-14]",
+      "lorentz_fL_over_wc2": "[0.31232430333962 +/- 1.59e-15]",
+      "naive_drude_mu_z_dtau_err": "[1.5717406836679 +/- 4.20e-14]",
+      "naive_over_optimal_ratio": "[20.841992036901 +/- 4.56e-13]",
+      "ref_dgd_span_over_Leff_c0": "[0.47906233304826 +/- 4.41e-15]",
+      "first_order_half_bw_0p05rad_Leff10lam": "[0.010552332490413 +/- 2.82e-17]",
+      "naive_half_bw_0p05rad_Leff10lam": "[0.00050630153162568 +/- 2.71e-18]",
+      "exact_Erel_plus_1e3_opt": "[0.0054401918430290 +/- 2.82e-17]",
+      "exact_Erel_minus_1e3_opt": "[0.0063921477068091 +/- 1.62e-17]",
+      "exact_Erel_plus_1e3_naive": "[0.097327901290951 +/- 6.10e-17]",
+      "exact_Erel_minus_1e3_naive": "[0.10022352082970 +/- 4.50e-15]",
+      "exact_Erel_plus_1e2_opt": "[0.26307764912375 +/- 6.72e-16]",
+      "exact_Erel_minus_1e2_opt": "[0.22733793383426 +/- 8.24e-17]"
+    },
+    {
+      "label": "M3_R10_a2lam",
+      "a_over_lambda_c": "2/1",
+      "modes_TE_m0": [
+        1,
+        2,
+        3
+      ],
+      "R": 10,
+      "n_eff": [
+        "[0.96824583655185 +/- 4.23e-15]",
+        "[0.86602540378444 +/- 1.36e-15]",
+        "[0.66143782776615 +/- 2.36e-15]"
+      ],
+      "worst_middle_mode": 2,
+      "chebyshev_geom_factor": "[0.037706105080675 +/- 3.59e-16]",
+      "lower_bound_dtau_over_Leff_c0": "[0.16967747286304 +/- 8.87e-16]",
+      "lorentz_drude_opt_dtau_err": "[0.16967747286304 +/- 8.87e-16]",
+      "lorentz_w1_over_wc": "[1.0193333791834 +/- 1.76e-15]",
+      "lorentz_fL_over_wc2": "[0.35136484125707 +/- 4.29e-15]",
+      "naive_drude_mu_z_dtau_err": "[3.5364165382529 +/- 3.06e-14]",
+      "naive_over_optimal_ratio": "[20.841992036901 +/- 4.56e-13]",
+      "ref_dgd_span_over_Leff_c0": "[0.47906233304826 +/- 4.41e-15]",
+      "first_order_half_bw_0p05rad_Leff10lam": "[0.0046899255512947 +/- 2.09e-17]",
+      "naive_half_bw_0p05rad_Leff10lam": "[0.00022502290294475 +/- 2.13e-18]",
+      "exact_Erel_plus_1e3_opt": "[0.013604100625738 +/- 4.58e-16]",
+      "exact_Erel_minus_1e3_opt": "[0.017446552223861 +/- 6.40e-17]",
+      "exact_Erel_plus_1e3_naive": "[0.21612181329952 +/- 2.92e-15]",
+      "exact_Erel_minus_1e3_naive": "[0.22862976765235 +/- 3.14e-15]",
+      "exact_Erel_plus_1e2_opt": "[1.3563829523576 +/- 8.83e-15]",
+      "exact_Erel_minus_1e2_opt": "[0.96465041136678 +/- 2.25e-15]"
+    },
+    {
+      "label": "M5_R2_a3lam",
+      "a_over_lambda_c": "3/1",
+      "modes_TE_m0": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "R": 2,
+      "n_eff": [
+        "[0.98601329718327 +/- 6.60e-16]",
+        "[0.94280904158206 +/- 3.37e-15]",
+        "[0.86602540378444 +/- 1.36e-15]",
+        "[0.74535599249993 +/- 1.02e-16]",
+        "[0.55277079839257 +/- 3.36e-15]"
+      ],
+      "worst_middle_mode": 4,
+      "chebyshev_geom_factor": "[0.11408546912527 +/- 2.43e-15]",
+      "lower_bound_dtau_over_Leff_c0": "[0.057042734562636 +/- 2.13e-16]",
+      "lorentz_drude_opt_dtau_err": "[0.057042734562636 +/- 2.13e-16]",
+      "lorentz_w1_over_wc": "[1.0846122110558 +/- 1.35e-14]",
+      "lorentz_fL_over_wc2": "[0.17638364837132 +/- 2.18e-15]",
+      "naive_drude_mu_z_dtau_err": "[0.61406273029153 +/- 2.28e-15]",
+      "naive_over_optimal_ratio": "[10.764959551812 +/- 8.89e-14]",
+      "ref_dgd_span_over_Leff_c0": "[0.79488296179236 +/- 1.85e-15]",
+      "first_order_half_bw_0p05rad_Leff10lam": "[0.013950500822952 +/- 2.16e-16]",
+      "naive_half_bw_0p05rad_Leff10lam": "[0.0012959176256824 +/- 3.62e-17]",
+      "exact_Erel_plus_1e3_opt": "[0.0038318477254774 +/- 3.17e-17]",
+      "exact_Erel_minus_1e3_opt": "[0.0038681098330673 +/- 4.60e-17]",
+      "exact_Erel_plus_1e3_naive": "[0.038276883567005 +/- 3.46e-16]",
+      "exact_Erel_minus_1e3_naive": "[0.038893188352995 +/- 2.46e-16]",
+      "exact_Erel_plus_1e2_opt": "[0.062080493576487 +/- 4.16e-16]",
+      "exact_Erel_minus_1e2_opt": "[0.066372255460778 +/- 3.14e-16]"
+    },
+    {
+      "label": "M5_R5_a3lam",
+      "a_over_lambda_c": "3/1",
+      "modes_TE_m0": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "R": 5,
+      "n_eff": [
+        "[0.98601329718327 +/- 6.60e-16]",
+        "[0.94280904158206 +/- 3.37e-15]",
+        "[0.86602540378444 +/- 1.36e-15]",
+        "[0.74535599249993 +/- 1.02e-16]",
+        "[0.55277079839257 +/- 3.36e-15]"
+      ],
+      "worst_middle_mode": 4,
+      "chebyshev_geom_factor": "[0.11408546912527 +/- 2.43e-15]",
+      "lower_bound_dtau_over_Leff_c0": "[0.22817093825054 +/- 4.86e-15]",
+      "lorentz_drude_opt_dtau_err": "[0.22817093825054 +/- 4.86e-15]",
+      "lorentz_w1_over_wc": "[1.0346755333671 +/- 1.75e-14]",
+      "lorentz_fL_over_wc2": "[0.28221383739412 +/- 4.52e-15]",
+      "naive_drude_mu_z_dtau_err": "[2.4562509211661 +/- 2.91e-14]",
+      "naive_over_optimal_ratio": "[10.764959551812 +/- 8.89e-14]",
+      "ref_dgd_span_over_Leff_c0": "[0.79488296179236 +/- 1.85e-15]",
+      "first_order_half_bw_0p05rad_Leff10lam": "[0.0034876252057379 +/- 4.62e-17]",
+      "naive_half_bw_0p05rad_Leff10lam": "[0.00032397940642061 +/- 9.57e-19]",
+      "exact_Erel_plus_1e3_opt": "[0.016354147933920 +/- 1.67e-16]",
+      "exact_Erel_minus_1e3_opt": "[0.016591185749558 +/- 4.55e-16]",
+      "exact_Erel_plus_1e3_naive": "[0.15168153198908 +/- 4.66e-15]",
+      "exact_Erel_minus_1e3_naive": "[0.15707657737909 +/- 3.77e-15]",
+      "exact_Erel_plus_1e2_opt": "[0.47410313676739 +/- 4.41e-16]",
+      "exact_Erel_minus_1e2_opt": "[0.43756184229412 +/- 2.46e-15]"
+    }
+  ]
+}

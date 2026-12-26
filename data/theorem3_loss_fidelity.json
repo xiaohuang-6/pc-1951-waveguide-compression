@@ -1,0 +1,81 @@
+{
+  "symbolic_identities": {
+    "fano_level_set_exact": "tau = (1 - T)/(4*T*gi) * ((1 + T) + (1 - T)*gi/gr)",
+    "fano_N1_global_max": "(1 - T_min)/(2*sqrt(T_min)*gi) = (Q_i/w0)*(1 - T_min)/sqrt(T_min)",
+    "fano_Nr_cascade": "(N_r/gi)*sinh(ln(1/T_tot)/(2*N_r)) -> (Q_i/w0)*ln(1/T_tot)",
+    "fp_N1_global_max": "(1 - sqrt(T_min))/gi = (2*Q_i/w0)*(1 - sqrt(T_min))"
+  },
+  "loss_compression_table": [
+    {
+      "T_min_label": "0.95",
+      "T_min": "0.95",
+      "IL_dB": "0.2227639471",
+      "w0_tau_over_Qi_Fano_N1": "0.0512989176043",
+      "w0_tau_over_Qi_Fano_N10": "0.0512933506179",
+      "w0_tau_over_Qi_BeerLambert": "0.0512932943876",
+      "w0_tau_over_Qi_FP_N1": "0.0506411310382",
+      "Leff_over_lam0_Fano_Qi1e4_ng3p5": "23.32707518",
+      "Leff_over_lam0_FP_Qi1e4_ng3p5": "23.02796094",
+      "Leff_over_lam0_FP_Qi1e5_ng3p5": "230.2796094"
+    },
+    {
+      "T_min_label": "0.90",
+      "T_min": "0.9",
+      "IL_dB": "0.4575749056",
+      "w0_tau_over_Qi_Fano_N1": "0.105409255339",
+      "w0_tau_over_Qi_Fano_N10": "0.105361002988",
+      "w0_tau_over_Qi_BeerLambert": "0.105360515658",
+      "w0_tau_over_Qi_FP_N1": "0.102633403899",
+      "Leff_over_lam0_Fano_Qi1e4_ng3p5": "47.93258296",
+      "Leff_over_lam0_FP_Qi1e4_ng3p5": "46.67032445",
+      "Leff_over_lam0_FP_Qi1e5_ng3p5": "466.7032445"
+    },
+    {
+      "T_min_label": "0.80",
+      "T_min": "0.8",
+      "IL_dB": "0.9691001301",
+      "w0_tau_over_Qi_Fano_N1": "0.22360679775",
+      "w0_tau_over_Qi_Fano_N10": "0.223148180925",
+      "w0_tau_over_Qi_BeerLambert": "0.223143551314",
+      "w0_tau_over_Qi_FP_N1": "0.211145618",
+      "Leff_over_lam0_Fano_Qi1e4_ng3p5": "101.6803633",
+      "Leff_over_lam0_FP_Qi1e4_ng3p5": "96.01391091",
+      "Leff_over_lam0_FP_Qi1e5_ng3p5": "960.1391091"
+    },
+    {
+      "T_min_label": "0.50_3dB",
+      "T_min": "0.5",
+      "IL_dB": "3.010299957",
+      "w0_tau_over_Qi_Fano_N1": "0.707106781187",
+      "w0_tau_over_Qi_Fano_N10": "0.693285949165",
+      "w0_tau_over_Qi_BeerLambert": "0.69314718056",
+      "w0_tau_over_Qi_FP_N1": "0.585786437627",
+      "Leff_over_lam0_Fano_Qi1e4_ng3p5": "321.5415415",
+      "Leff_over_lam0_FP_Qi1e4_ng3p5": "266.3737347",
+      "Leff_over_lam0_FP_Qi1e5_ng3p5": "2663.737347"
+    },
+    {
+      "T_min_label": "Page_3p3dB",
+      "T_min": "0.467735141287",
+      "IL_dB": "3.3",
+      "w0_tau_over_Qi_Fano_N1": "0.778265527175",
+      "w0_tau_over_Qi_Fano_N10": "0.760035894493",
+      "w0_tau_over_Qi_BeerLambert": "0.759853080688",
+      "w0_tau_over_Qi_FP_N1": "0.632176705437",
+      "Leff_over_lam0_Fano_Qi1e4_ng3p5": "353.8994448",
+      "Leff_over_lam0_FP_Qi1e4_ng3p5": "287.4687074",
+      "Leff_over_lam0_FP_Qi1e5_ng3p5": "2874.687074"
+    }
+  ],
+  "passivity_crosstalk_example": {
+    "sigma_max_T": "0.948728475168",
+    "sigma_min_T": "0.871272106195",
+    "IL_max_dB": "1.196923794",
+    "eta_XT_max": "0.0013",
+    "operator_err_eps": "0.129894663075",
+    "min_modal_amp_fidelity_lb": "0.991527799159",
+    "min_complex_overlap_lb": "0.870105336925",
+    "optimal_phi0_rad": "-0.00325968611837",
+    "frob_opt_sq": "0.03437529065"
+  }
+}
