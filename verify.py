@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent verification and 16/16 --tamper suite for PC-001951 partial result.
+"""Independent verification and 19/19 --tamper suite for PC-001951 partial result.
 
 Re-derives and checks all symbolic identities (SymPy), certified interval bounds
 (python-flint Arb at 80 dps), high-precision spectral/SVD/TMM audits (mpmath at 40-80 dps),
@@ -257,6 +257,69 @@ def verify_theorem2(root: Path) -> dict:
         raise AssertionError("Expected alpha_kappa < 0")
     R_phi4 = (4 / kap) / mp.mpf("650.0")
     assert_mp_close(R_phi4, cp["R_array_at_phi4"], rel_tol="1e-10", label="coupler.R_phi4")
+    eta_clad = (n1**2 - n2**2) / n2**2
+    kap_m_ps = (mp.pi / mp.sqrt(3)) * (mp.mpf("10.0") / (lam / n2)) * eta_clad
+    bw_m_ps = kap_m_ps / (4 * 4 * abs(alpha_k) * mp.cos(mp.pi / 17))
+    assert_mp_close(bw_m_ps, cp["bw_miller_Lps_10um_bound"], rel_tol="1e-10", label="coupler.bw_miller_ps")
+
+    # Verify core-index-corrected resonator phase budget (exact & paraxial) and discrete differential-delay table
+    pb = data["discrete_mode_resonator_phase_budget_check"]
+    nb_pb = mp.mpf(pb["n_b"])
+    na1_pb, naM_pb = mp.mpf(pb["NA_1"]), mp.mpf(pb["NA_M"])
+    num_l, den_l = map(int, pb["L_eff_over_lam0"].split("/"))
+    Lo_lam0 = mp.mpf(num_l) / mp.mpf(den_l)
+    old_lhs = Lo_lam0 * (naM_pb**2 - na1_pb**2)
+    parax_lhs = old_lhs / nb_pb
+    exact_span_pi = 2 * Lo_lam0 * (mp.sqrt(nb_pb**2 - na1_pb**2) - mp.sqrt(nb_pb**2 - naM_pb**2))
+    assert_mp_close(old_lhs, pb["omitted_nb_lhs"], rel_tol="1e-10", label="pb.old_lhs")
+    assert_mp_close(parax_lhs, pb["paraxial_lhs_with_nb"], rel_tol="1e-10", label="pb.parax_lhs")
+    assert_mp_close(exact_span_pi, pb["exact_delta_phi_over_pi"], rel_tol="1e-10", label="pb.exact_pi")
+    if not (parax_lhs < exact_span_pi <= pb["n_resonators"]) or not pb["feasible_with_n1"]:
+        raise AssertionError("Phase budget concavity/feasibility check failed")
+
+    dd = data["multimode_si_wg_differential_delay"]
+    nb_dd, ncl_dd = mp.mpf(dd["n_core"]), mp.mpf(dd["n_clad"])
+    eta_sio2 = (nb_dd**2 - ncl_dd**2) / nb_dd**2
+    eta_air = (nb_dd**2 - 1) / nb_dd**2
+    assert_mp_close(mp.sqrt(nb_dd**2 - ncl_dd**2), dd["NA_max_step_index_Si_SiO2"], rel_tol="1e-10", label="dd.NAmax")
+    assert_mp_close(eta_sio2, dd["eta_Si_SiO2_in_core_bg"], rel_tol="1e-10", label="dd.eta_sio2")
+    assert_mp_close(eta_air, dd["eta_Si_air_in_core_bg"], rel_tol="1e-10", label="dd.eta_air")
+    for row in dd["rows"]:
+        a1, aM, Rv = mp.mpf(row["NA_1"]), mp.mpf(row["NA_M"]), mp.mpf(row["R"])
+        c1 = mp.sqrt(1 - (a1 / nb_dd) ** 2)
+        cM = mp.sqrt(1 - (aM / nb_dd) ** 2)
+        sec_diff = 1 / cM - 1 / c1
+        omr = 1 - cM / c1
+        assert_mp_close(sec_diff, row["sec_theta_M_minus_sec_theta_1"], rel_tol="1e-9", label="dd.sec_diff")
+        assert_mp_close(omr, row["one_minus_cosM_over_cos1"], rel_tol="1e-9", label="dd.omr")
+        assert_mp_close(2 / (2 * mp.pi * (Rv - 1) * 10 * sec_diff), row["bw_k2_excess_L10lamc"], rel_tol="1e-9", label="dd.k2")
+        assert_mp_close(eta_sio2 / (2 * mp.sqrt(3) * (Rv - 1) * omr), row["bw_Miller_barecore_SiO2"], rel_tol="1e-9", label="dd.M_sio2")
+        assert_mp_close(eta_air / (2 * mp.sqrt(3) * (Rv - 1) * omr), row["bw_Miller_barecore_air"], rel_tol="1e-9", label="dd.M_air")
+
+    # Verify finite-array recurrence counterexamples (N=2 and N=3)
+    recs_cx = data["finite_array_recurrence_counterexamples"]
+    if len(recs_cx) != 2:
+        raise AssertionError(f"Expected 2 recurrence counterexamples, got {len(recs_cx)}")
+    for cx in recs_cx:
+        Nc = int(cx["N"])
+        phi_dev = mp.mpf(cx["phi_device"])
+        if Nc == 2:
+            phi_tgt = mp.pi + phi_dev
+            A = mp.matrix([[0, 1], [1, 0]])
+            gphase = mp.exp(1j * mp.pi)
+        elif Nc == 3:
+            phi_tgt = mp.sqrt(2) * mp.pi + phi_dev
+            A = mp.matrix([[0, 1, 0], [1, 0, 1], [0, 1, 0]])
+            gphase = mp.mpc(1, 0)
+        else:
+            raise AssertionError(f"Unexpected N={Nc}")
+        U_tgt = mp.expm(1j * phi_tgt * A)
+        U_dev = mp.expm(1j * phi_dev * A)
+        err_max = max(abs(U_tgt[i, j] - gphase * U_dev[i, j]) for i in range(Nc) for j in range(Nc))
+        if err_max > mp.mpf("1e-75"):
+            raise AssertionError(f"Recurrence mismatch for N={Nc}: err={err_max}")
+        assert_mp_close(phi_tgt / phi_dev, cx["R_achieved"], rel_tol="1e-10", label=f"cx.N{Nc}.R")
+        assert_mp_close(phi_tgt, cx["phi_target"], rel_tol="1e-10", label=f"cx.N{Nc}.phi")
     return data
 
 
@@ -279,6 +342,10 @@ def verify_theorem3(root: Path) -> dict:
         raise AssertionError("Fano global max failed")
     if sp.simplify(tau_ref.subs(gi / gr, 1) * gi - (1 - T_s) / 2) != 0:
         raise AssertionError("Undercoupled Fano ceiling failed")
+    if sp.simplify(tau_ref.subs({gr: gi * (1 - s) / (1 + s), T_s: s**2}) + (1 - s**2) / (2 * s * gi)) != 0:
+        raise AssertionError("Undercoupled Fano negative-delay mirror failed")
+    if " - (1 - T)*gi/gr" not in data["symbolic_identities"]["fano_level_set_exact"]:
+        raise AssertionError("fano_level_set_exact sign error in JSON")
 
     # FP causal check
     t_fp = gr / (-sp.I * dw_r + gr + gi)
@@ -286,16 +353,49 @@ def verify_theorem3(root: Path) -> dict:
     if sp.simplify(tau_fp - (gr + gi) / (dw_r**2 + (gr + gi) ** 2)) != 0:
         raise AssertionError("FP delay identity failed")
 
-    # Verify loss table entries
+    # Verify loss table entries (differential optical path dL_opt/lam0 = c0*dtau/lam0)
     for row in data["loss_compression_table"]:
         Tm = mp.mpf(row["T_min"])
         sm = mp.sqrt(Tm)
-        assert_mp_close((1 - Tm) / sm, row["w0_tau_over_Qi_Fano_N1"], rel_tol="1e-10", label="T3.fano1")
+        fano1 = (1 - Tm) / sm
+        fp1 = 2 * (1 - sm)
+        assert_mp_close(fano1, row["w0_tau_over_Qi_Fano_N1"], rel_tol="1e-10", label="T3.fano1")
         assert_mp_close(20 * mp.sinh(mp.log(1 / Tm) / 20), row["w0_tau_over_Qi_Fano_N10"], rel_tol="1e-10", label="T3.fano10")
         assert_mp_close(mp.log(1 / Tm), row["w0_tau_over_Qi_BeerLambert"], rel_tol="1e-10", label="T3.BL")
-        assert_mp_close(2 * (1 - sm), row["w0_tau_over_Qi_FP_N1"], rel_tol="1e-10", label="T3.fp1")
-        if not ((1 - Tm) / sm > 20 * mp.sinh(mp.log(1 / Tm) / 20) > mp.log(1 / Tm) > 2 * (1 - sm)):
+        assert_mp_close(fp1, row["w0_tau_over_Qi_FP_N1"], rel_tol="1e-10", label="T3.fp1")
+        assert_mp_close(fano1 * 10000 / (2 * mp.pi), row["dL_opt_over_lam0_Fano_Qi1e4"], rel_tol="1e-9", label="T3.dL_fano4")
+        assert_mp_close(fp1 * 10000 / (2 * mp.pi), row["dL_opt_over_lam0_FP_Qi1e4"], rel_tol="1e-9", label="T3.dL_fp4")
+        assert_mp_close(fp1 * 100000 / (2 * mp.pi), row["dL_opt_over_lam0_FP_Qi1e5"], rel_tol="1e-9", label="T3.dL_fp5")
+        if not (fano1 > 20 * mp.sinh(mp.log(1 / Tm) / 20) > mp.log(1 / Tm) > fp1):
             raise AssertionError("Strict ordering failed in T3 loss table")
+
+    # Verify Page 2022 common-phase-invariant differential-delay audit
+    pg = data["page_2022_differential_delay_audit"]
+    c0_mp = mp.mpf("299792458")
+    Leff_pg = mp.mpf(pg["L_eff_mm"]) * mp.mpf("1e-3")
+    Ldev_pg = mp.mpf(pg["L_dev_um"]) * mp.mpf("1e-6")
+    lam_pg = mp.mpf(pg["lam0_um"]) * mp.mpf("1e-6")
+    na_pg = mp.mpf(pg["NA"])
+    Tm_pg = mp.power(10, -mp.mpf(pg["IL_max_dB"]) / 10)
+    w0_pg = 2 * mp.pi * c0_mp / lam_pg
+    dtau_pg = (Leff_pg / c0_mp) * (1 - mp.sqrt(1 - na_pg**2))
+    dtau_pg_par = (Leff_pg / (2 * c0_mp)) * na_pg**2
+    w0_dtau_pg = w0_pg * dtau_pg
+    f1_pg = (1 - Tm_pg) / mp.sqrt(Tm_pg)
+    f10_pg = 20 * mp.sinh(mp.log(1 / Tm_pg) / 20)
+    bl_pg = mp.log(1 / Tm_pg)
+    fp1_pg = 2 * (1 - mp.sqrt(Tm_pg))
+    assert_mp_close(Tm_pg, pg["T_min"], rel_tol="1e-10", label="pg.Tmin")
+    assert_mp_close(dtau_pg * 1e15, pg["dtau_diff_fs"], rel_tol="1e-9", label="pg.dtau")
+    assert_mp_close(dtau_pg_par * 1e15, pg["dtau_paraxial_fs"], rel_tol="1e-9", label="pg.dtau_par")
+    assert_mp_close((Ldev_pg / c0_mp) * 1e15, pg["L_dev_over_c0_fs"], rel_tol="1e-9", label="pg.Ldev")
+    assert_mp_close((Leff_pg / c0_mp) * 1e12, pg["abs_Leff_over_c0_ps"], rel_tol="1e-9", label="pg.abs")
+    assert_mp_close(w0_dtau_pg, pg["w0_dtau_rad"], rel_tol="1e-9", label="pg.w0dtau")
+    assert_mp_close(w0_dtau_pg / f1_pg, pg["Qi_min_Fano_N1_pos_delay"], rel_tol="1e-9", label="pg.Qi_fano1")
+    assert_mp_close(w0_dtau_pg / (2 * f1_pg), pg["Qi_min_Fano_N1_two_sided_abs"], rel_tol="1e-9", label="pg.Qi_fano1_2s")
+    assert_mp_close(w0_dtau_pg / f10_pg, pg["Qi_min_Fano_N10_pos_delay"], rel_tol="1e-9", label="pg.Qi_fano10")
+    assert_mp_close(w0_dtau_pg / bl_pg, pg["Qi_min_BL_pos_delay"], rel_tol="1e-9", label="pg.Qi_bl")
+    assert_mp_close(w0_dtau_pg / fp1_pg, pg["Qi_min_FP_N1_pos_delay"], rel_tol="1e-9", label="pg.Qi_fp1")
 
     # Re-verify M=3 passivity/crosstalk example
     ex = data["passivity_crosstalk_example"]
@@ -424,10 +524,14 @@ def verify_proof_and_summary(root: Path, d1: dict, d2: dict, d3: dict, d4: dict)
         "10.1126/science.ade3395", "partial result",
         "0.018853052540", "0.392935170917", "2.1874960973679",
         "-5.68054207431", "0.2044219734", "22.617916", "4.7259118",
-        "13542.4", "1.0563158", "0.01767444",
+        "1.957009583", "1.253290862", "0.635751193635", "0.574712643678",
+        "32.4159265359", "45.4288293816", "1.0563158", "0.01767444",
     ):
         if token not in proof_text:
             raise AssertionError(f"Missing required token in proof.md: {token}")
+    for forbidden in ("13542.4", "0.4065", "0.2392", "0.05981", "0.02658"):
+        if forbidden in proof_text:
+            raise AssertionError(f"Stale retracted value still in proof.md: {forbidden}")
 
     # Canonical summary dict cross-checked against computed data
     summary_expected = {
@@ -435,7 +539,7 @@ def verify_proof_and_summary(root: Path, d1: dict, d2: dict, d3: dict, d4: dict)
         "claim_type": "partial_result",
         "prior_accepted_issue": "#7054",
         "primary_sources_count": 9,
-        "tamper_tests_rejected": "16/16",
+        "tamper_tests_rejected": "19/19",
         "thm1_M3_R2_lb_dtau_over_Leff_c0": "0.01885305254",
         "thm1_M3_R2_naive_dtau_over_Leff_c0": "0.3929351709",
         "thm1_M3_R2_naive_over_opt": "20.84199204",
@@ -444,12 +548,15 @@ def verify_proof_and_summary(root: Path, d1: dict, d2: dict, d3: dict, d4: dict)
         "thm2_bessel_phi4_frob_sq_inf": "2.543480802",
         "thm2_N16_phi4_C_eps_1e3": 10,
         "thm2_N24_phi8_C_eps_1e3": 16,
+        "thm2_phase_budget_exact_pi": "0.6357511936",
+        "thm2_N2_recurrence_R": "32.41592654",
         "thm2_si_coupler_alpha_kappa": "-5.680542074",
         "thm2_si_coupler_R_at_phi4": "0.2044219734",
         "thm2_si_coupler_bw_single_res": "0.02238610823",
         "thm3_Fano_N1_T0p90_w0tau_over_Qi": "0.1054092553",
         "thm3_FP_N1_T0p50_w0tau_over_Qi": "0.5857864376",
-        "thm3_Page_3p3dB_Qi_min_Fano": "13542.4",
+        "thm3_Page_3p3dB_dtau_fs": "1.253290862",
+        "thm3_Page_3p3dB_Qi_min_Fano_diff": "1.957009583",
         "thm3_toy_eps_op": "0.1298946631",
         "thm3_toy_min_amp_fidelity": "0.9915277992",
         "thm4_shastri_rows_audited": 7,
@@ -466,11 +573,12 @@ def verify_proof_and_summary(root: Path, d1: dict, d2: dict, d3: dict, d4: dict)
     assert_arb_close(parse_arb_mid(d1["cases"][0]["naive_drude_mu_z_dtau_err"]), summary_expected["thm1_M3_R2_naive_dtau_over_Leff_c0"], tol="1e-8", label="sum.t1.nv")
     assert_arb_close(parse_arb_mid(d1["cases"][4]["lower_bound_dtau_over_Leff_c0"]), summary_expected["thm1_M5_R5_lb_dtau_over_Leff_c0"], tol="1e-8", label="sum.t1.m5r5")
     assert_mp_close(mp.mpf(d2["bessel_infinite_array_table"][2]["hankel_frob_sq_inf"]), summary_expected["thm2_bessel_phi4_frob_sq_inf"], rel_tol="1e-8", label="sum.t2.frob")
+    assert_mp_close(mp.mpf(d2["discrete_mode_resonator_phase_budget_check"]["exact_delta_phi_over_pi"]), summary_expected["thm2_phase_budget_exact_pi"], rel_tol="1e-8", label="sum.t2.pb")
+    assert_mp_close(mp.mpf(d2["finite_array_recurrence_counterexamples"][0]["R_achieved"]), summary_expected["thm2_N2_recurrence_R"], rel_tol="1e-8", label="sum.t2.n2r")
     assert_mp_close(mp.mpf(d2["si_slab_coupler_benchmark"]["alpha_kappa_wc_dk_over_k"]), summary_expected["thm2_si_coupler_alpha_kappa"], rel_tol="1e-8", label="sum.t2.ak")
     assert_mp_close(mp.mpf(d3["loss_compression_table"][1]["w0_tau_over_Qi_Fano_N1"]), summary_expected["thm3_Fano_N1_T0p90_w0tau_over_Qi"], rel_tol="1e-8", label="sum.t3.fano")
-    # Check Qi_min_Fano for Page 2022 (L_eff = 2.6 mm, lam = 1.55 um, IL = 3.3 dB)
-    qi_min_fano = (2 * mp.pi * (mp.mpf("2600") / mp.mpf("1.55"))) / mp.mpf(d3["loss_compression_table"][4]["w0_tau_over_Qi_Fano_N1"])
-    assert_mp_close(qi_min_fano, summary_expected["thm3_Page_3p3dB_Qi_min_Fano"], rel_tol="1e-4", label="sum.t3.qi")
+    assert_mp_close(mp.mpf(d3["page_2022_differential_delay_audit"]["dtau_diff_fs"]), summary_expected["thm3_Page_3p3dB_dtau_fs"], rel_tol="1e-8", label="sum.t3.pgdt")
+    assert_mp_close(mp.mpf(d3["page_2022_differential_delay_audit"]["Qi_min_Fano_N1_pos_delay"]), summary_expected["thm3_Page_3p3dB_Qi_min_Fano_diff"], rel_tol="1e-8", label="sum.t3.qi")
     assert_mp_close(mp.mpf(d4["reshef_25layer_TMM_verification"]["TE_lossy"]["R_fit_0_15deg"]), summary_expected["thm4_b1_TMM_TE_lossy_R_fit"], rel_tol="1e-6", label="sum.t4.R")
 
     stored = json.loads((root / "summary.json").read_text())
@@ -525,6 +633,9 @@ def run_tamper_suite(root: Path) -> None:
         ("14_t4_calcite_Ro", lambda d: mut_json(d / "data/theorem4_literature_audit.json", lambda j: j["reshef_calcite_o_ray_audit"].__setitem__("R_o_using_n_BG_1p4795", "0.895"))),
         ("15_proof_drop_anchor", lambda d: mut_text(d / "proof.md", "0.018853052540", "0.099999999999")),
         ("16_summary_tamper", lambda d: mut_json(d / "summary.json", lambda j: j.__setitem__("thm4_b1_TMM_TE_lossy_IL_max_dB", "3.3"))),
+        ("17_t2_phase_budget_nb", lambda d: mut_json(d / "data/theorem2_waveguide_array.json", lambda j: j["discrete_mode_resonator_phase_budget_check"].__setitem__("exact_delta_phi_over_pi", "2.0"))),
+        ("18_t2_N2_recurrence_R", lambda d: mut_json(d / "data/theorem2_waveguide_array.json", lambda j: j["finite_array_recurrence_counterexamples"][0].__setitem__("R_achieved", "1.0"))),
+        ("19_t3_page_diff_delay", lambda d: mut_json(d / "data/theorem3_loss_fidelity.json", lambda j: j["page_2022_differential_delay_audit"].__setitem__("Qi_min_Fano_N1_pos_delay", "13542.4"))),
     ]
     rejected = 0
     for name, mut_fn in mutations:

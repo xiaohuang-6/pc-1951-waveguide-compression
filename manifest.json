@@ -1,48 +1,48 @@
 {
   "files": {
     "README.md": {
-      "bytes": 4028,
-      "sha256": "9ebfd84e3e67d3c18e46201e9b7529c0f3cc505816e414fc3aaa802a9cae80c8"
+      "bytes": 4718,
+      "sha256": "8fd6808d1e0425ee84bb318c4df3a1d9f5eabc66e5f838ba1dd6357de8323d3e"
     },
     "check_output.txt": {
-      "bytes": 1324,
-      "sha256": "9e4a350f198954bb90ee7ccfffe14e5ee6a51bea3c49fc687ad41e9f2f70dbd1"
+      "bytes": 1460,
+      "sha256": "7c561aafbea8d0cda6478c48d0f80929eb36271307ddaea622f95a9a470b3cfc"
     },
     "data/theorem1_foster_chebyshev.json": {
       "bytes": 8343,
       "sha256": "888778ef9fbb71bfbcde7e3a1460984fbe0c9a04dcb495561ba6d378d8025153"
     },
     "data/theorem2_waveguide_array.json": {
-      "bytes": 7891,
-      "sha256": "ae1765c7ea69deccaf94eff6c9d6b72d1e750660a9dd56e874b7fbfaa7dffac4"
+      "bytes": 10270,
+      "sha256": "e594ab9521ccbd7e362b1d0e81a7d84baff9678436560f63b2a9255c26ff5db5"
     },
     "data/theorem3_loss_fidelity.json": {
-      "bytes": 3120,
-      "sha256": "7247171d6876eaced551bb0fe66719f9b6115c5fe30f2cb495634fbcea4c8be7"
+      "bytes": 3883,
+      "sha256": "050f80e1356a9b30dcf7ca458e4cdeaa6065e1d0ea948d1d758d0604c1cf5698"
     },
     "data/theorem4_literature_audit.json": {
       "bytes": 9947,
       "sha256": "eef5b651d15f9c63ec317450baca1ca03364f13c8c6ae79d2ecd32c75d0e9bd8"
     },
     "log.md": {
-      "bytes": 3423,
-      "sha256": "5c1e86471d9907a683ec879d0ea9383cfcbc36f94c553617f0d381d041b16a05"
+      "bytes": 6025,
+      "sha256": "93166263633db67f355003467c9d5a229a783ee8f9565771d4c33b14b381477a"
     },
     "proof.md": {
-      "bytes": 51865,
-      "sha256": "04ab15f0ee6b6ce1188080f26289acbf3d189fcff990e992fa74a57da586cba1"
+      "bytes": 61404,
+      "sha256": "c0682b5a4ec76ed883c6efa6b20e6022b7a1484e83462c3e273dc654dd3713e9"
     },
     "summary.json": {
-      "bytes": 1323,
-      "sha256": "a579d8deaeac3b139c50f174e116bac7f9d7e925dc68377e069b987164305072"
+      "bytes": 1465,
+      "sha256": "9d32749307813751c16749e92b66a0cac7830c0fd3afd2b551ae176d12eb81cf"
     },
     "trace/events.jsonl": {
       "bytes": 225855,
       "sha256": "d21084cd5863c7c9e6882c30a85c94d56bfd12ca4910221fff1e74cb5a9db52a"
     },
     "verify.py": {
-      "bytes": 30062,
-      "sha256": "d58b59163f4f97be0b40be38fe460874f68db978939988e3e5b60fbd4e310899"
+      "bytes": 38028,
+      "sha256": "a1024921312908d8c16df54f24be46c1f664ae6c64de32aced08e028382f5206"
     },
     "verify.sh": {
       "bytes": 252,

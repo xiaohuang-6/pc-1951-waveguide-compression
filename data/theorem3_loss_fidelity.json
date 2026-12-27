@@ -1,6 +1,6 @@
 {
   "symbolic_identities": {
-    "fano_level_set_exact": "tau = (1 - T)/(4*T*gi) * ((1 + T) + (1 - T)*gi/gr)",
+    "fano_level_set_exact": "tau = (1 - T)/(4*T*gi) * ((1 + T) - (1 - T)*gi/gr)",
     "fano_N1_global_max": "(1 - T_min)/(2*sqrt(T_min)*gi) = (Q_i/w0)*(1 - T_min)/sqrt(T_min)",
     "fano_Nr_cascade": "(N_r/gi)*sinh(ln(1/T_tot)/(2*N_r)) -> (Q_i/w0)*ln(1/T_tot)",
     "fp_N1_global_max": "(1 - sqrt(T_min))/gi = (2*Q_i/w0)*(1 - sqrt(T_min))"
@@ -14,9 +14,9 @@
       "w0_tau_over_Qi_Fano_N10": "0.0512933506179",
       "w0_tau_over_Qi_BeerLambert": "0.0512932943876",
       "w0_tau_over_Qi_FP_N1": "0.0506411310382",
-      "Leff_over_lam0_Fano_Qi1e4_ng3p5": "23.32707518",
-      "Leff_over_lam0_FP_Qi1e4_ng3p5": "23.02796094",
-      "Leff_over_lam0_FP_Qi1e5_ng3p5": "230.2796094"
+      "dL_opt_over_lam0_Fano_Qi1e4": "81.64476312",
+      "dL_opt_over_lam0_FP_Qi1e4": "80.59786328",
+      "dL_opt_over_lam0_FP_Qi1e5": "805.9786328"
     },
     {
       "T_min_label": "0.90",
@@ -26,9 +26,9 @@
       "w0_tau_over_Qi_Fano_N10": "0.105361002988",
       "w0_tau_over_Qi_BeerLambert": "0.105360515658",
       "w0_tau_over_Qi_FP_N1": "0.102633403899",
-      "Leff_over_lam0_Fano_Qi1e4_ng3p5": "47.93258296",
-      "Leff_over_lam0_FP_Qi1e4_ng3p5": "46.67032445",
-      "Leff_over_lam0_FP_Qi1e5_ng3p5": "466.7032445"
+      "dL_opt_over_lam0_Fano_Qi1e4": "167.7640403",
+      "dL_opt_over_lam0_FP_Qi1e4": "163.3461356",
+      "dL_opt_over_lam0_FP_Qi1e5": "1633.461356"
     },
     {
       "T_min_label": "0.80",
@@ -38,9 +38,9 @@
       "w0_tau_over_Qi_Fano_N10": "0.223148180925",
       "w0_tau_over_Qi_BeerLambert": "0.223143551314",
       "w0_tau_over_Qi_FP_N1": "0.211145618",
-      "Leff_over_lam0_Fano_Qi1e4_ng3p5": "101.6803633",
-      "Leff_over_lam0_FP_Qi1e4_ng3p5": "96.01391091",
-      "Leff_over_lam0_FP_Qi1e5_ng3p5": "960.1391091"
+      "dL_opt_over_lam0_Fano_Qi1e4": "355.8812717",
+      "dL_opt_over_lam0_FP_Qi1e4": "336.0486882",
+      "dL_opt_over_lam0_FP_Qi1e5": "3360.486882"
     },
     {
       "T_min_label": "0.50_3dB",
@@ -50,9 +50,9 @@
       "w0_tau_over_Qi_Fano_N10": "0.693285949165",
       "w0_tau_over_Qi_BeerLambert": "0.69314718056",
       "w0_tau_over_Qi_FP_N1": "0.585786437627",
-      "Leff_over_lam0_Fano_Qi1e4_ng3p5": "321.5415415",
-      "Leff_over_lam0_FP_Qi1e4_ng3p5": "266.3737347",
-      "Leff_over_lam0_FP_Qi1e5_ng3p5": "2663.737347"
+      "dL_opt_over_lam0_Fano_Qi1e4": "1125.395395",
+      "dL_opt_over_lam0_FP_Qi1e4": "932.3080714",
+      "dL_opt_over_lam0_FP_Qi1e5": "9323.080714"
     },
     {
       "T_min_label": "Page_3p3dB",
@@ -62,9 +62,9 @@
       "w0_tau_over_Qi_Fano_N10": "0.760035894493",
       "w0_tau_over_Qi_BeerLambert": "0.759853080688",
       "w0_tau_over_Qi_FP_N1": "0.632176705437",
-      "Leff_over_lam0_Fano_Qi1e4_ng3p5": "353.8994448",
-      "Leff_over_lam0_FP_Qi1e4_ng3p5": "287.4687074",
-      "Leff_over_lam0_FP_Qi1e5_ng3p5": "2874.687074"
+      "dL_opt_over_lam0_Fano_Qi1e4": "1238.648057",
+      "dL_opt_over_lam0_FP_Qi1e4": "1006.140476",
+      "dL_opt_over_lam0_FP_Qi1e5": "10061.40476"
     }
   ],
   "passivity_crosstalk_example": {
@@ -77,5 +77,25 @@
     "min_complex_overlap_lb": "0.870105336925",
     "optimal_phi0_rad": "-0.00325968611837",
     "frob_opt_sq": "0.03437529065"
+  },
+  "page_2022_differential_delay_audit": {
+    "L_dev_um": "7.6",
+    "L_eff_mm": "2.6",
+    "lam0_um": "1.55",
+    "NA": "0.017",
+    "IL_max_dB": "3.3",
+    "T_min": "0.467735141287",
+    "dtau_diff_fs": "1.253290862",
+    "dtau_paraxial_fs": "1.253200306",
+    "L_dev_over_c0_fs": "25.35087124",
+    "abs_Leff_over_c0_ps": "8.672666475",
+    "w0_dtau_rad": "1.523073095",
+    "pi_times_PF_rad": "1.522963045",
+    "Qi_min_Fano_N1_pos_delay": "1.957009583",
+    "Qi_min_Fano_N1_two_sided_abs": "0.9785047917",
+    "Qi_min_Fano_N10_pos_delay": "2.0039489",
+    "Qi_min_BL_pos_delay": "2.004431033",
+    "Qi_min_FP_N1_pos_delay": "2.409252163",
+    "note": "Common-phase-invariant differential delay between normal incidence and NA=0.017. Replaces the earlier absolute-delay calculation using full L_eff/c0 = 8.67 ps."
   }
 }
